@@ -1,0 +1,17 @@
+{
+  "name": "Wayanad 2027 – Our Family Escape",
+  "short_name": "Wayanad 2027",
+  "description": "Family trip planner for Wayanad, 30 December 2026 – 2 January 2027.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F0E6",
+  "theme_color": "#183D32",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

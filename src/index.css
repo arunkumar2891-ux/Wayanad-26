@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased;
+  }
+  .dark body {
+    @apply bg-charcoal text-ivory;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold tracking-wide text-ivory transition-all duration-200 hover:bg-forest-700 hover:shadow-card-hover active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-forest/30 bg-transparent px-6 py-3 text-sm font-semibold tracking-wide text-forest transition-all duration-200 hover:border-forest hover:bg-forest/5 active:scale-[0.98];
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-card transition-shadow duration-300;
+  }
+  .dark .card {
+    @apply bg-forest-950/60 ring-1 ring-white/10;
+  }
+  .section-title {
+    @apply font-serif text-3xl font-semibold text-forest dark:text-ivory md:text-4xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Leaflet z-index sanity */
+.leaflet-container {
+  z-index: 0;
+  font-family: inherit;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+}
+.leaflet-popup-content {
+  margin: 0.75rem;
+  width: 240px !important;
+}
+
+/* Dark mode for Leaflet tiles */
+.dark .leaflet-tile-pane {
+  filter: brightness(0.65) contrast(1.1) saturate(0.7);
+}
+
+/* Print-friendly itinerary */
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    break-inside: avoid;
+  }
+}
