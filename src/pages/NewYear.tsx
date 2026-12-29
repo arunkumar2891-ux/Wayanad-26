@@ -23,12 +23,12 @@ export function NewYearPage() {
     <PageShell>
       <div className="py-4 text-center">
         <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-dark">
-          <PartyPopper className="h-4 w-4" /> 31 December 2026
+          <PartyPopper className="h-4 w-4" /> 31 December 2026 · Optional — Not confirmed
         </p>
-        <h1 className="section-title mt-2">New Year's Eve at Poopoli</h1>
+        <h1 className="section-title mt-2">Optional New Year's Eve plan: Poopoli</h1>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-charcoal/65 dark:text-ivory/65">
-          Wayanad's flagship New Year flower festival at Ambalavayal — the grand finale of Day 2, right after the
-          Nellarachal sunset.
+          OPTIONAL New Year's Eve plan — NOT CONFIRMED. Wayanad's flagship New Year flower festival at Ambalavayal.
+          The group has not decided whether to attend.
         </p>
       </div>
 
@@ -53,8 +53,8 @@ export function NewYearPage() {
 
             <p className="text-sm leading-relaxed text-charcoal/75 dark:text-ivory/75">
               Poopoli is Wayanad's celebrated flower show and New Year festival — exhibition gardens, a food street,
-              cultural performances and special New Year's Eve entertainment. Plan it as the closing chapter of Day 2:
-              sunset at Nellarachal, then straight to the festival grounds.
+              cultural performances and special New Year's Eve entertainment. This is an optional plan, not a confirmed
+              part of the trip. It is not part of the timed plan: the group must be back at the resort by 7:00 PM.
             </p>
 
             <div className="rounded-xl border border-gold/40 bg-gold/10 p-4">
@@ -116,8 +116,9 @@ export function NewYearPage() {
             <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-forest/5 p-4 dark:bg-white/5">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
               <p className="text-xs leading-relaxed text-charcoal/70 dark:text-ivory/70">
-                Group plan: leave Nellarachal by 5:15 PM, reach the venue with time to spare, and return to the resort
-                together based on the group's energy and the event schedule — there is no fixed return time.
+                The 7:00 PM resort-return deadline still applies. The Nellarachal viewpoint stop already uses the time up to
+                6:10 PM, so there is no room for Poopoli on the timed plan. Skip it if the deadline cannot be met.
+                Attendance is optional and not confirmed.
               </p>
             </div>
 
@@ -130,7 +131,8 @@ export function NewYearPage() {
         </div>
 
         <div className="border-t border-forest/10 px-6 py-4 dark:border-white/10 sm:px-8">
-          <UnverifiedBadge label="Timings unverified" />
+          <UnverifiedBadge label="Optional — not confirmed" />
+          <span className="ml-2"><UnverifiedBadge label="Timings unverified" /></span>
           <span className="ml-2"><UnverifiedBadge label="Ticket prices unverified" /></span>
           <span className="ml-2"><UnverifiedBadge label="Fireworks unconfirmed" /></span>
         </div>

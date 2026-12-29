@@ -1,3 +1,4 @@
+import { KANDI_BASE, type AccessInfo } from '@/data/destinations';
 import { useEffect, useState } from 'react';
 import { Compass, Moon, Star } from 'lucide-react';
 
@@ -119,6 +120,30 @@ export function Photo({
         onError={() => setError(true)}
         className={`h-full w-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
       />
+    </div>
+  );
+}
+
+export function AccessDetails({ access }: { access: AccessInfo }) {
+  return (
+    <div className="space-y-2 rounded-lg border border-gold/40 bg-gold/10 p-3 text-xs text-charcoal/75 dark:text-ivory/75">
+      <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-gold-dark">Getting there</p>
+      <ul className="space-y-1">
+        {access.legs.map((leg) => (
+          <li key={leg.title}>
+            <span className="font-semibold">{leg.title}:</span> {leg.detail}
+          </li>
+        ))}
+      </ul>
+      <p>
+        <span className="font-semibold">Boarding point:</span> {KANDI_BASE.name}, {KANDI_BASE.address}. Plus Code{' '}
+        {KANDI_BASE.plusCode} ({KANDI_BASE.coordinates}).
+      </p>
+      <ul className="space-y-1">
+        {access.notes.map((note) => (
+          <li key={note}>• {note}</li>
+        ))}
+      </ul>
     </div>
   );
 }

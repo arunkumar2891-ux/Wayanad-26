@@ -4,15 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Wayanad 2027 – Our Family Escape</title>
-    <meta name="description" content="Four families, one journey. Trip planner for our Wayanad escape, 30 December 2026 – 2 January 2027, De Spicewoods Resorts, Meppadi." />
+    <title>Wayanad Family Escape | 30 December 2026 – 2 January 2027</title>
+    <meta name="description" content="Four days in Wayanad with 8 adults and 4 children. Our family itinerary, destinations, maps and travel information." />
     <meta name="theme-color" content="#183D32" />
-    <meta property="og:title" content="Wayanad 2027 – Our Family Escape" />
-    <meta property="og:description" content="Four Families. One Journey. Countless Memories." />
+    <meta property="og:title" content="Wayanad Family Escape | 30 December 2026 – 2 January 2027" />
+    <meta property="og:description" content="Four days in Wayanad with 8 adults and 4 children. Our family itinerary, destinations, maps and travel information." />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+    <meta property="og:image" content="https://REPLACE-WITH-DEPLOYED-DOMAIN/wayanad-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Wayanad Family Escape, 30 Dec 2026 to 2 Jan 2027: misty Western Ghats and tea plantations" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wayanad Family Escape | 30 December 2026 – 2 January 2027" />
+    <meta name="twitter:description" content="Four days in Wayanad with 8 adults and 4 children. Our family itinerary, destinations, maps and travel information." />
+    <meta name="twitter:image" content="https://REPLACE-WITH-DEPLOYED-DOMAIN/wayanad-share.jpg" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('wayanad-2027:theme');
+          var saved = raw && JSON.parse(raw);
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

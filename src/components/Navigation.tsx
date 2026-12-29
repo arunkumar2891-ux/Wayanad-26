@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   CalendarRange,
   CheckSquare,
@@ -11,6 +11,7 @@ import {
   Share2,
   Sun,
   Info,
+  Ellipsis,
 } from 'lucide-react';
 import { useTheme } from '@/hooks/useLocalStorage';
 import { cn } from '@/lib/utils';
@@ -113,22 +114,84 @@ export function TopBar({ page, onNavigate }: { page: PageId; onNavigate: (p: Pag
   );
 }
 
+const MOBILE_PRIMARY: PageId[] = ['home', 'itinerary', 'map', 'destinations', 'checklist'];
+const MOBILE_MORE: PageId[] = ['family', 'info', 'newyear'];
+
 export function BottomNav({ page, onNavigate }: { page: PageId; onNavigate: (p: PageId) => void }) {
-  const items = [PAGES[0], PAGES[1], PAGES[2], PAGES[3], PAGES[5]];
+  const [moreOpen, setMoreOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const primary = PAGES.filter((p) => MOBILE_PRIMARY.includes(p.id));
+  const more = MOBILE_MORE.map((id) => PAGES.find((p) => p.id === id)!);
+  const moreActive = MOBILE_MORE.includes(page);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMoreOpen(false);
+    const onPointer = (e: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setMoreOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onPointer);
+    };
+  }, [moreOpen]);
+
+  const itemClass = (active: boolean) =>
+    cn(
+      'flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 py-2 text-[0.6rem] font-medium uppercase tracking-wide transition-colors',
+      active ? 'text-forest dark:text-gold' : 'text-charcoal/50 dark:text-ivory/50'
+    );
+
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-forest/10 bg-ivory/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md dark:bg-charcoal/95 dark:border-white/10 no-print lg:hidden">
-      <div className="grid grid-cols-5">
-        {items.map((p) => {
+    <nav
+      aria-label="Main"
+      ref={rootRef}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-forest/10 bg-ivory/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md dark:bg-charcoal/95 dark:border-white/10 no-print lg:hidden"
+    >
+      {moreOpen && (
+        <div
+          id="more-menu"
+          className="absolute bottom-full right-2 mb-2 w-60 max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-forest/10 bg-ivory shadow-card-hover dark:border-white/10 dark:bg-charcoal"
+        >
+          {more.map((p) => {
+            const Icon = p.icon;
+            const active = page === p.id;
+            return (
+              <button
+                key={p.id}
+                onClick={() => {
+                  setMoreOpen(false);
+                  onNavigate(p.id);
+                }}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'flex min-h-[3rem] w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold transition-colors',
+                  active
+                    ? 'bg-forest text-ivory dark:bg-gold dark:text-forest-950'
+                    : 'text-forest hover:bg-forest/10 dark:text-ivory dark:hover:bg-white/10'
+                )}
+              >
+                <Icon className="h-5 w-5 shrink-0" />
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div className="grid grid-cols-6">
+        {primary.map((p) => {
           const Icon = p.icon;
           const active = page === p.id;
           return (
             <button
               key={p.id}
-              onClick={() => onNavigate(p.id)}
-              className={cn(
-                'flex flex-col items-center gap-0.5 py-2.5 text-[0.6rem] font-medium uppercase tracking-wide transition-colors',
-                active ? 'text-forest dark:text-gold' : 'text-charcoal/50 dark:text-ivory/50'
-              )}
+              onClick={() => {
+                setMoreOpen(false);
+                onNavigate(p.id);
+              }}
+              className={itemClass(active)}
               aria-current={active ? 'page' : undefined}
             >
               <Icon className={cn('h-5 w-5', active && 'scale-110')} />
@@ -136,6 +199,17 @@ export function BottomNav({ page, onNavigate }: { page: PageId; onNavigate: (p: 
             </button>
           );
         })}
+        <button
+          onClick={() => setMoreOpen((o) => !o)}
+          className={itemClass(moreActive || moreOpen)}
+          aria-expanded={moreOpen}
+          aria-controls="more-menu"
+          aria-haspopup="true"
+          aria-label="More: Family Guide, Travel Info, New Year's Eve"
+        >
+          <Ellipsis className={cn('h-5 w-5', moreActive && 'scale-110')} />
+          More
+        </button>
       </div>
     </nav>
   );
