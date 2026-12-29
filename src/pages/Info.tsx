@@ -44,7 +44,7 @@ const REMINDERS = [
   'Download offline Google Maps for Wayanad — mobile signal drops in forest and estate areas.',
   'Keep the infant\'s car seat fitted for every drive, however short.',
   'Carry cash — many estate-area shops and toll booths may not accept cards.',
-  'Confirm Poopoli event timings and tickets, and Soochipara / 900 Kandi access rules, a day before.',
+  'Poopoli is an optional New Year\'s Eve plan and is not confirmed. If considering it, check event timings and tickets, and confirm Soochipara / 900 Kandi access rules, a day before.',
 ];
 
 const WEATHER = [

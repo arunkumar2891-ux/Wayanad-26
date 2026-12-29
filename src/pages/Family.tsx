@@ -179,6 +179,24 @@ export function FamilyPage() {
             );
           })}
         </div>
+
+        <div className="card mt-4 p-5">
+          <p className="font-serif text-lg font-semibold text-forest dark:text-ivory">900 Kandi jeep excursion — 1 January</p>
+          <p className="mt-0.5 text-xs text-charcoal/55 dark:text-ivory/55">
+            Separate from the Soochipara trek. The Tempo Traveller stops at the Kalladi jeep base.
+          </p>
+          <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-charcoal/75 dark:text-ivory/75">
+            <li>• The onward and return journeys use separate off-road jeeps.</li>
+            <li>• Two private jeeps are needed for 8 adults and 4 children (including the infant).</li>
+            <li>• Day-trip jeep booking is offline, at the counter. Online advance booking is unavailable. Expect queues on 1 January.</li>
+            <li>• Confirm infant participation and safety arrangements directly with the operator.</li>
+          </ul>
+          <p className="mt-3 flex items-start gap-2 rounded-lg border border-gold/40 bg-gold/10 p-3 text-xs leading-relaxed text-charcoal/75 dark:text-ivory/75">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+            The rough off-road journey is strongly cautioned against for very young children and infants. The infant is not
+            required to go, and nobody has to join the jeep excursion. Decide who goes after speaking to the operator.
+          </p>
+        </div>
       </section>
     </PageShell>
   );

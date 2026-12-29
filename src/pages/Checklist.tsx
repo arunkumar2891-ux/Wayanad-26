@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Check, ListChecks, Pencil, Plus, Trash2, X, RotateCcw } from 'lucide-react';
-import { DEFAULT_CHECKLIST, type ChecklistCategory } from '@/data/checklist';
+import { DEFAULT_CHECKLIST, migrateChecklist, type ChecklistCategory } from '@/data/checklist';
 import { PageShell } from '@/components/Navigation';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { cn } from '@/lib/utils';
 
 export function ChecklistPage() {
-  const [categories, setCategories] = useLocalStorage<ChecklistCategory[]>('checklist', DEFAULT_CHECKLIST);
+  const [categories, setCategories] = useLocalStorage<ChecklistCategory[]>('checklist', DEFAULT_CHECKLIST, migrateChecklist);
   const [addingTo, setAddingTo] = useState<string | null>(null);
   const [newLabel, setNewLabel] = useState('');
   const [editing, setEditing] = useState<{ catId: string; itemId: string; label: string } | null>(null);

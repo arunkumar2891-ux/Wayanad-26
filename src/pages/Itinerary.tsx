@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { ITINERARY, type ItineraryDay } from '@/data/itinerary';
 import { DESTINATIONS, mapsDirectionsUrl, POOPOLI } from '@/data/destinations';
-import { Photo } from '@/components/Shared';
+import { AccessDetails, Photo } from '@/components/Shared';
 import { PageShell, type PageId } from '@/components/Navigation';
 import { useVisited } from '@/hooks/useLocalStorage';
 import { cn } from '@/lib/utils';
@@ -59,6 +59,7 @@ function DestinationAccordion({ destId }: { destId: string }) {
           {dest.highlight && (
             <p className="text-xs font-medium text-gold-dark">Highlight: {dest.highlight}</p>
           )}
+          {dest.access && <AccessDetails access={dest.access} />}
           {dest.safetyNotes.length > 0 && (
             <ul className="space-y-1">
               {dest.safetyNotes.map((n, i) => (
@@ -74,7 +75,7 @@ function DestinationAccordion({ destId }: { destId: string }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-gold-dark dark:text-gold"
           >
-            <Navigation className="h-3.5 w-3.5" /> Navigate with Google Maps
+            <Navigation className="h-3.5 w-3.5" /> {dest.access?.mapsLabel ?? 'Navigate with Google Maps'}
           </a>
         </div>
       )}
@@ -168,8 +169,8 @@ function DayCard({
             >
               <Photo src={POOPOLI.photo} alt="Poopoli" className="h-12 w-12 shrink-0 rounded-lg" />
               <div>
-                <p className="font-serif text-sm font-semibold text-forest dark:text-ivory">Poopoli 2027 — New Year's Eve</p>
-                <p className="text-xs text-charcoal/60 dark:text-ivory/60">Featured event · details, tickets & directions</p>
+                <p className="font-serif text-sm font-semibold text-forest dark:text-ivory">Poopoli 2027 — Optional New Year's Eve (not confirmed)</p>
+                <p className="text-xs text-charcoal/60 dark:text-ivory/60">OPTIONAL — NOT CONFIRMED · details and official website</p>
               </div>
             </a>
           )}
@@ -224,9 +225,11 @@ function DayCard({
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2 no-print">
-          <a href={day.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary px-5 py-2.5 text-xs">
-            <Navigation className="h-3.5 w-3.5" /> Google Maps route
-          </a>
+          {day.mapsLinks.map((link) => (
+            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="btn-primary px-5 py-2.5 text-xs">
+              <Navigation className="h-3.5 w-3.5" /> {link.label}
+            </a>
+          ))}
           <button onClick={onOpenMap} className="btn-secondary px-5 py-2.5 text-xs">
             <MapIcon className="h-3.5 w-3.5" /> View on trip map
           </button>

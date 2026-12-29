@@ -11,7 +11,7 @@ import {
   Star,
 } from 'lucide-react';
 import { DESTINATIONS, mapsDirectionsUrl, type Destination } from '@/data/destinations';
-import { Photo } from '@/components/Shared';
+import { AccessDetails, Photo } from '@/components/Shared';
 import { PageShell } from '@/components/Navigation';
 import { useBookmarks } from '@/hooks/useLocalStorage';
 import { cn } from '@/lib/utils';
@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 const DIFFICULTY_STYLES: Record<Destination['difficulty'], string> = {
   Easy: 'bg-emerald-100 text-emerald-800',
   Moderate: 'bg-sand-light text-charcoal',
-  Strenuous: 'bg-gold/25 text-gold-dark',
+  Strenuous: 'bg-gold text-charcoal',
 };
 
 function DestinationCard({
@@ -48,7 +48,7 @@ function DestinationCard({
           <div className="absolute bottom-0 left-0 right-0 p-4">
             <div className="flex items-center gap-2">
               <span className="rounded-full bg-forest/80 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-ivory backdrop-blur">
-                Day {dest.day}
+                {dest.day ? `Day ${dest.day}` : 'Not in plan'}
               </span>
               <span className={cn('rounded-full px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider', DIFFICULTY_STYLES[dest.difficulty])}>
                 {dest.difficulty}
@@ -141,6 +141,8 @@ function DestinationCard({
               </div>
             )}
 
+            {dest.access && <AccessDetails access={dest.access} />}
+
             {dest.safetyNotes.length > 0 && (
               <div className="rounded-lg border border-gold/40 bg-gold/10 p-3">
                 <p className="mb-1 text-[0.65rem] font-semibold uppercase tracking-wider text-gold-dark">Safety notes</p>
@@ -168,7 +170,7 @@ function DestinationCard({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-ivory transition-colors hover:bg-forest-700 dark:bg-gold dark:text-forest-950"
           >
-            <Navigation className="h-3.5 w-3.5" /> Directions
+            <Navigation className="h-3.5 w-3.5" /> {dest.access?.mapsLabel ?? 'Directions'}
           </a>
         </div>
       </div>
@@ -191,7 +193,7 @@ export function DestinationsPage() {
           </p>
           <h1 className="section-title mt-1">Every Place We'll See</h1>
           <p className="mt-1 text-sm text-charcoal/60 dark:text-ivory/60">
-            Nine destinations across four days — tap a card to open full details.
+            Eight planned stops across four days, plus one place not in the plan — tap a card to open full details.
           </p>
         </div>
         <button

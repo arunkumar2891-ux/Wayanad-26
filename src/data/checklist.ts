@@ -17,8 +17,17 @@ export const DEFAULT_CHECKLIST: ChecklistCategory[] = [
     items: [
       { id: 'doc-id', label: 'ID proofs (Aadhaar / Passport / Driving licence)', done: false },
       { id: 'doc-hotel', label: 'Hotel booking confirmation', done: false },
-      { id: 'doc-tickets', label: 'Event tickets (Poopoli)', done: false },
+      { id: 'doc-tickets', label: 'Event tickets (Poopoli) — only if attending; not confirmed', done: false },
       { id: 'doc-vehicle', label: 'Vehicle details (Tempo Traveller)', done: false },
+    ],
+  },
+  {
+    id: 'kandi',
+    name: '900 Kandi Jeep (1 January)',
+    items: [
+      { id: 'kandi-jeeps', label: 'Confirm two private jeeps and their availability at the Kalladi counter (offline booking only)', done: false },
+      { id: 'kandi-wait', label: 'Ask about the waiting time and expect queues on 1 January', done: false },
+      { id: 'kandi-infant', label: 'The rough off-road journey is strongly cautioned against for very young children and infants. Confirm infant participation and safety arrangements directly with the operator. The infant is not required to go.', done: false },
     ],
   },
   {
@@ -69,3 +78,30 @@ export const DEFAULT_CHECKLIST: ChecklistCategory[] = [
     ],
   },
 ];
+
+/**
+ * Brings a saved checklist up to date with the default one. Only default categories that are
+ * missing (by id) are added, next to their default neighbours; saved ticks, edits, deleted items
+ * and custom items are never touched. Running it again on its own output changes nothing.
+ */
+export function migrateChecklist(stored: unknown): ChecklistCategory[] {
+  if (!Array.isArray(stored)) return DEFAULT_CHECKLIST;
+  const saved = stored.filter(
+    (c): c is ChecklistCategory =>
+      !!c && typeof c === 'object' && typeof c.id === 'string' && Array.isArray(c.items)
+  );
+  const result = [...saved];
+  DEFAULT_CHECKLIST.forEach((cat, i) => {
+    if (result.some((c) => c.id === cat.id)) return;
+    let at = 0;
+    for (let j = i - 1; j >= 0; j--) {
+      const prev = result.findIndex((c) => c.id === DEFAULT_CHECKLIST[j].id);
+      if (prev !== -1) {
+        at = prev + 1;
+        break;
+      }
+    }
+    result.splice(at, 0, JSON.parse(JSON.stringify(cat)) as ChecklistCategory);
+  });
+  return result;
+}

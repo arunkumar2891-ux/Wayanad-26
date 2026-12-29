@@ -1,12 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap');
-
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
   body {
     @apply bg-ivory text-charcoal font-sans antialiased;
@@ -22,6 +26,9 @@
   }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-forest/30 bg-transparent px-6 py-3 text-sm font-semibold tracking-wide text-forest transition-all duration-200 hover:border-forest hover:bg-forest/5 active:scale-[0.98];
+  }
+  .dark .btn-secondary {
+    @apply border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory/10;
   }
   .card {
     @apply rounded-2xl bg-white shadow-card transition-shadow duration-300;
@@ -50,12 +57,55 @@
 }
 .leaflet-popup-content {
   margin: 0.75rem;
-  width: 240px !important;
+  width: min(240px, calc(100vw - 8.5rem)) !important;
+}
+/* Leaflet's `.leaflet-container a` colour outranks Tailwind's text-ivory on popup buttons. */
+.leaflet-container .leaflet-popup-content a.btn-primary {
+  color: #f5f0e6;
+}
+/* Inset so the scrollable popup body cannot clip the focus ring. */
+.leaflet-container .leaflet-popup-content a.btn-primary:focus-visible {
+  outline: 2px solid #d8a65a;
+  outline-offset: -4px;
 }
 
 /* Dark mode for Leaflet tiles */
 .dark .leaflet-tile-pane {
   filter: brightness(0.65) contrast(1.1) saturate(0.7);
+}
+
+/* Accessible text tokens (WCAG AA): raise faded text and gold labels without changing the palette */
+html:not(.dark) .text-charcoal\/30,
+html:not(.dark) .text-charcoal\/40,
+html:not(.dark) .text-charcoal\/45,
+html:not(.dark) .text-charcoal\/50,
+html:not(.dark) .text-charcoal\/55,
+html:not(.dark) .text-charcoal\/60,
+html:not(.dark) .text-charcoal\/65 {
+  color: rgb(37 43 39 / 0.7);
+}
+html:not(.dark) .text-charcoal\/70,
+html:not(.dark) .text-charcoal\/75 {
+  color: rgb(37 43 39 / 0.78);
+}
+html:not(.dark) .text-gold-dark {
+  color: #7a5513;
+}
+html.dark .dark\:text-ivory\/30,
+html.dark .dark\:text-ivory\/40,
+html.dark .dark\:text-ivory\/45,
+html.dark .dark\:text-ivory\/50,
+html.dark .dark\:text-ivory\/55,
+html.dark .dark\:text-ivory\/60,
+html.dark .dark\:text-ivory\/65 {
+  color: rgb(245 240 230 / 0.72);
+}
+html.dark .dark\:text-ivory\/70,
+html.dark .dark\:text-ivory\/75 {
+  color: rgb(245 240 230 / 0.8);
+}
+html.dark .text-gold-dark {
+  color: #d8a65a;
 }
 
 /* Print-friendly itinerary */

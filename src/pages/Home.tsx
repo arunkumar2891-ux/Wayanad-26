@@ -98,7 +98,7 @@ export function HomePage({ onNavigate }: { onNavigate: (p: PageId) => void }) {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { img: HERO_PHOTOS[1], title: "New Year's Eve at Poopoli", sub: 'Flower festival, food street and live entertainment', page: 'newyear' as PageId },
+              { img: HERO_PHOTOS[1], title: "Optional: New Year's Eve at Poopoli", sub: 'OPTIONAL — NOT CONFIRMED. Flower festival details if the group decides to attend', page: 'newyear' as PageId },
               { img: 'https://images.pexels.com/photos/27728559/pexels-photo-27728559.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', title: 'Soochipara Waterfalls', sub: 'A forest trek to a three-tiered cascade', page: 'destinations' as PageId },
               { img: HERO_PHOTOS[2], title: 'Sunset at Nellarachal', sub: 'Golden hour over the Karapuzha reservoir', page: 'destinations' as PageId },
             ].map((h) => (
@@ -125,15 +125,15 @@ export function HomePage({ onNavigate }: { onNavigate: (p: PageId) => void }) {
             <Photo src={POOPOLI.photo} alt="Poopoli festival" className="aspect-[2/1] w-full" />
             <div className="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-950/60 to-transparent" />
             <div className="absolute inset-0 flex flex-col justify-center p-6 sm:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-light">31 December · Ambalavayal</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-light">31 December · Optional — Not confirmed</p>
               <h2 className="mt-2 max-w-md font-serif text-3xl font-bold text-ivory sm:text-4xl">
-                Ring in 2027 at Poopoli
+                Optional New Year's Eve plan: Poopoli
               </h2>
               <p className="mt-2 max-w-md text-sm text-ivory/80 sm:text-base">
-                Flower shows, food streets and evening entertainment — details to be verified closer to the date.
+                OPTIONAL New Year's Eve plan — NOT CONFIRMED. Flower shows, food streets and evening entertainment — details to be verified closer to the date.
               </p>
               <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-forest-950">
-                View event details <ChevronRight className="h-4 w-4" />
+                View optional event details <ChevronRight className="h-4 w-4" />
               </span>
             </div>
           </button>
